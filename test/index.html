@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Teste Vibzo en avant-première</title>
+<meta name="description" content="Deviens testeur de l'application Vibzo en 3 étapes.">
+<meta property="og:title" content="Teste Vibzo en avant-première 🚀">
+<meta property="og:description" content="3 étapes, 2 minutes. Aide-nous à sortir sur le Play Store.">
+<meta property="og:image" content="https://vibzo.fun/og-image.png">
+<link rel="icon" href="../icon-192.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:#e3f3fd;color:#0b2540;line-height:1.45;min-height:100vh}
+.w{max-width:460px;margin:0 auto;padding:22px 16px 40px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
+.logo img{width:40px;height:40px;border-radius:11px}
+select{font:inherit;font-size:14px;border:1px solid #cfe6f7;background:#fff;border-radius:10px;padding:6px 8px;color:#0b2540}
+h1{font-size:25px;line-height:1.2;margin-bottom:6px}
+.sub{color:#5b7a99;margin-bottom:18px}
+.warn{background:#fff6d9;border:1px solid #f2d77a;border-radius:14px;padding:12px 14px;font-size:14px;margin-bottom:16px}
+.warn.red{background:#ffe9ec;border-color:#ffb3bf}
+.step{background:#fff;border:1px solid #cfe6f7;border-radius:18px;padding:16px;margin-bottom:12px;position:relative;transition:opacity .2s}
+.step.done{opacity:.6}
+.step.lock{opacity:.45}
+.num{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#5ccbff,#1e9be8);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;float:left;margin-right:12px}
+.step.done .num{background:#13a86b}
+.step h2{font-size:17px;margin-bottom:2px;padding-top:5px}
+.step p{font-size:14px;color:#5b7a99;clear:both;padding-top:8px}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;font-weight:800;font-size:16px;color:#fff;background:linear-gradient(135deg,#5ccbff,#1e9be8);border-radius:14px;padding:15px;margin-top:12px;border:0;cursor:pointer}
+.btn.green{background:linear-gradient(135deg,#34d399,#13a86b)}
+.ok{display:block;width:100%;background:none;border:0;color:#0a7fd0;font:inherit;font-size:14px;font-weight:600;margin-top:10px;cursor:pointer}
+.end{background:#13a86b;color:#fff;border-radius:18px;padding:18px;text-align:center;font-weight:700;display:none}
+.end.show{display:block}
+.faq{margin-top:22px;font-size:14px}
+.faq b{display:block;margin-top:12px}
+.faq span{color:#5b7a99}
+[dir=rtl] .num{float:right;margin:0 0 0 12px}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="top">
+    <div class="logo"><img src="../icon-192.png" alt="">Vibzo</div>
+    <select id="lang" aria-label="Langue">
+      <option value="fr">Français</option><option value="en">English</option><option value="es">Español</option>
+      <option value="pt">Português</option><option value="az">Azərbaycan</option><option value="ar">العربية</option>
+    </select>
+  </div>
+
+  <h1 data-t="h1"></h1>
+  <p class="sub" data-t="sub"></p>
+
+  <div class="warn red" id="notAndroid" hidden data-t="notAndroid"></div>
+  <div class="warn" data-t="gmail"></div>
+
+  <div class="step" id="s1">
+    <div class="num">1</div><h2 data-t="s1t"></h2>
+    <p data-t="s1d"></p>
+    <a class="btn" href="https://groups.google.com/g/vibzo-testeurs" target="_blank" rel="noopener" data-go="1" data-t="s1b"></a>
+    <button class="ok" data-ok="1" data-t="done"></button>
+  </div>
+
+  <div class="step" id="s2">
+    <div class="num">2</div><h2 data-t="s2t"></h2>
+    <p data-t="s2d"></p>
+    <a class="btn" href="https://play.google.com/apps/testing/fun.vibzo.app" target="_blank" rel="noopener" data-go="2" data-t="s2b"></a>
+    <button class="ok" data-ok="2" data-t="done"></button>
+  </div>
+
+  <div class="step" id="s3">
+    <div class="num">3</div><h2 data-t="s3t"></h2>
+    <p data-t="s3d"></p>
+    <a class="btn green" href="https://play.google.com/store/apps/details?id=fun.vibzo.app" target="_blank" rel="noopener" data-go="3" data-t="s3b"></a>
+    <button class="ok" data-ok="3" data-t="done"></button>
+  </div>
+
+  <div class="end" id="end" data-t="end"></div>
+
+  <div class="faq">
+    <b data-t="q1"></b><span data-t="a1"></span>
+    <b data-t="q2"></b><span data-t="a2"></span>
+    <b data-t="q3"></b><span data-t="a3"></span>
+  </div>
+</div>
+
+<script>
+const T = {
+fr:{h1:"Teste Vibzo en avant-première 🚀",sub:"3 étapes, 2 minutes. Tu nous aides à sortir sur le Play Store.",
+notAndroid:"📱 Ouvre cette page sur ton <b>téléphone Android</b> (pas sur iPhone ni ordinateur).",
+gmail:"⚠️ Utilise le <b>même compte Gmail</b> que celui de ton Play Store pour les 3 étapes.",
+s1t:"Rejoins le groupe",s1d:"Sur la page qui s'ouvre, touche le bouton bleu « Rejoindre le groupe ». Si on te demande, choisis ton compte Gmail.",s1b:"Rejoindre le groupe",
+s2t:"Deviens testeur",s2d:"Touche « Devenir testeur ». Le bouton apparaît seulement après l'étape 1 (attends quelques secondes et recharge si besoin).",s2b:"Devenir testeur",
+s3t:"Installe l'appli",s3d:"Installe Vibzo depuis le Play Store et ouvre-la. Garde-la installée 14 jours, c'est tout !",s3b:"Installer Vibzo",
+done:"✓ C'est fait, étape suivante",end:"🎉 Merci ! Tu es testeur Vibzo. Garde l'appli 14 jours.",
+q1:"Le bouton « Devenir testeur » n'apparaît pas ?",a1:"Refais l'étape 1 avec le compte Gmail de ton Play Store, attends une minute puis recharge la page.",
+q2:"« Application introuvable » sur le Play Store ?",a2:"C'est normal juste après l'étape 2 : attends quelques minutes puis réessaie.",
+q3:"Ça coûte quelque chose ?",a3:"Non, c'est gratuit. Tu peux te désinscrire quand tu veux (après 14 jours, merci 🙏)."},
+en:{h1:"Try Vibzo before everyone 🚀",sub:"3 steps, 2 minutes. You help us launch on the Play Store.",
+notAndroid:"📱 Open this page on your <b>Android phone</b> (not iPhone or computer).",
+gmail:"⚠️ Use the <b>same Gmail account</b> as your Play Store for all 3 steps.",
+s1t:"Join the group",s1d:"On the page that opens, tap the blue \"Join group\" button. If asked, pick your Gmail account.",s1b:"Join the group",
+s2t:"Become a tester",s2d:"Tap \"Become a tester\". The button only shows after step 1 (wait a few seconds and reload if needed).",s2b:"Become a tester",
+s3t:"Install the app",s3d:"Install Vibzo from the Play Store and open it. Keep it installed for 14 days, that's all!",s3b:"Install Vibzo",
+done:"✓ Done, next step",end:"🎉 Thank you! You're a Vibzo tester. Keep the app for 14 days.",
+q1:"No \"Become a tester\" button?",a1:"Redo step 1 with your Play Store Gmail account, wait a minute and reload.",
+q2:"\"App not found\" on the Play Store?",a2:"Normal right after step 2: wait a few minutes and try again.",
+q3:"Does it cost anything?",a3:"No, it's free. You can leave anytime (after 14 days, please 🙏)."},
+es:{h1:"Prueba Vibzo antes que nadie 🚀",sub:"3 pasos, 2 minutos. Nos ayudas a salir en Play Store.",
+notAndroid:"📱 Abre esta página en tu <b>teléfono Android</b> (no iPhone ni computadora).",
+gmail:"⚠️ Usa la <b>misma cuenta Gmail</b> que tu Play Store en los 3 pasos.",
+s1t:"Únete al grupo",s1d:"En la página que se abre, toca el botón azul «Unirse al grupo». Si te lo pide, elige tu cuenta Gmail.",s1b:"Unirse al grupo",
+s2t:"Hazte tester",s2d:"Toca «Convertirse en tester». El botón aparece solo después del paso 1 (espera unos segundos y recarga si hace falta).",s2b:"Hacerme tester",
+s3t:"Instala la app",s3d:"Instala Vibzo desde Play Store y ábrela. Mantenla instalada 14 días, ¡eso es todo!",s3b:"Instalar Vibzo",
+done:"✓ Hecho, siguiente paso",end:"🎉 ¡Gracias! Eres tester de Vibzo. Mantén la app 14 días.",
+q1:"¿No aparece el botón?",a1:"Repite el paso 1 con la cuenta Gmail de tu Play Store, espera un minuto y recarga.",
+q2:"¿«App no encontrada» en Play Store?",a2:"Es normal justo después del paso 2: espera unos minutos.",
+q3:"¿Cuesta algo?",a3:"No, es gratis. Puedes salir cuando quieras (después de 14 días, por favor 🙏)."},
+pt:{h1:"Teste o Vibzo antes de todos 🚀",sub:"3 passos, 2 minutos. Você nos ajuda a lançar na Play Store.",
+notAndroid:"📱 Abra esta página no seu <b>celular Android</b> (não iPhone nem computador).",
+gmail:"⚠️ Use a <b>mesma conta Gmail</b> da sua Play Store nos 3 passos.",
+s1t:"Entre no grupo",s1d:"Na página que abrir, toque no botão azul «Participar do grupo». Se pedir, escolha sua conta Gmail.",s1b:"Entrar no grupo",
+s2t:"Torne-se testador",s2d:"Toque em «Tornar-se testador». O botão só aparece depois do passo 1 (espere alguns segundos e recarregue se precisar).",s2b:"Ser testador",
+s3t:"Instale o app",s3d:"Instale o Vibzo pela Play Store e abra. Mantenha instalado por 14 dias, só isso!",s3b:"Instalar Vibzo",
+done:"✓ Feito, próximo passo",end:"🎉 Obrigado! Você é testador do Vibzo. Mantenha o app por 14 dias.",
+q1:"O botão não aparece?",a1:"Refaça o passo 1 com a conta Gmail da sua Play Store, espere um minuto e recarregue.",
+q2:"«App não encontrado» na Play Store?",a2:"Normal logo após o passo 2: espere alguns minutos.",
+q3:"Custa alguma coisa?",a3:"Não, é grátis. Pode sair quando quiser (depois de 14 dias, por favor 🙏)."},
+az:{h1:"Vibzo-nu hamıdan əvvəl sına 🚀",sub:"3 addım, 2 dəqiqə. Play Store-a çıxmağımıza kömək edirsən.",
+notAndroid:"📱 Bu səhifəni <b>Android telefonunda</b> aç (iPhone və ya kompüterdə yox).",
+gmail:"⚠️ 3 addımın hamısında Play Store-dakı <b>eyni Gmail hesabından</b> istifadə et.",
+s1t:"Qrupa qoşul",s1d:"Açılan səhifədə mavi «Qrupa qoşul» düyməsinə toxun. Soruşsa, Gmail hesabını seç.",s1b:"Qrupa qoşul",
+s2t:"Testçi ol",s2d:"«Testçi ol» düyməsinə toxun. Düymə yalnız 1-ci addımdan sonra görünür (bir neçə saniyə gözlə, lazım olsa yenilə).",s2b:"Testçi ol",
+s3t:"Tətbiqi yüklə",s3d:"Vibzo-nu Play Store-dan yüklə və aç. 14 gün saxla, vəssalam!",s3b:"Vibzo-nu yüklə",
+done:"✓ Hazırdır, növbəti addım",end:"🎉 Təşəkkürlər! Sən Vibzo testçisisən. Tətbiqi 14 gün saxla.",
+q1:"Düymə görünmür?",a1:"1-ci addımı Play Store Gmail hesabınla təkrarla, bir dəqiqə gözlə və yenilə.",
+q2:"Play Store-da «Tətbiq tapılmadı»?",a2:"2-ci addımdan dərhal sonra normaldır: bir neçə dəqiqə gözlə.",
+q3:"Pulludur?",a3:"Xeyr, pulsuzdur. İstədiyin vaxt çıxa bilərsən (zəhmət olmasa 14 gündən sonra 🙏)."},
+ar:{h1:"جرّب Vibzo قبل الجميع 🚀",sub:"3 خطوات، دقيقتان. تساعدنا على النشر في متجر Play.",
+notAndroid:"📱 افتح هذه الصفحة على <b>هاتف أندرويد</b> (ليس آيفون أو كمبيوتر).",
+gmail:"⚠️ استخدم <b>نفس حساب Gmail</b> الخاص بمتجر Play في الخطوات الثلاث.",
+s1t:"انضم إلى المجموعة",s1d:"في الصفحة التي تفتح، اضغط الزر الأزرق «الانضمام إلى المجموعة». إذا طُلب منك، اختر حساب Gmail.",s1b:"الانضمام إلى المجموعة",
+s2t:"كن مختبِرًا",s2d:"اضغط «أصبح مختبِرًا». يظهر الزر فقط بعد الخطوة 1 (انتظر ثواني وأعد التحميل إذا لزم).",s2b:"أصبح مختبِرًا",
+s3t:"ثبّت التطبيق",s3d:"ثبّت Vibzo من متجر Play وافتحه. احتفظ به 14 يومًا، هذا كل شيء!",s3b:"تثبيت Vibzo",
+done:"✓ تم، الخطوة التالية",end:"🎉 شكرًا! أنت مختبِر Vibzo. احتفظ بالتطبيق 14 يومًا.",
+q1:"الزر لا يظهر؟",a1:"أعد الخطوة 1 بحساب Gmail الخاص بمتجر Play، انتظر دقيقة وأعد التحميل.",
+q2:"«التطبيق غير موجود» في المتجر؟",a2:"هذا طبيعي بعد الخطوة 2 مباشرة: انتظر بضع دقائق.",
+q3:"هل هو مدفوع؟",a3:"لا، مجاني. يمكنك المغادرة متى شئت (بعد 14 يومًا من فضلك 🙏)."}
+};
+const store = { get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }, set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} } };
+const q = new URLSearchParams(location.search).get('l');
+let lang = q || store.get('vz_test_lang') || (navigator.language||'fr').slice(0,2);
+if (!T[lang]) lang = 'en';
+const sel = document.getElementById('lang');
+function render(){
+  const d = T[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.title = d.h1;
+  document.querySelectorAll('[data-t]').forEach(el => { el.innerHTML = d[el.dataset.t]; });
+  sel.value = lang;
+}
+sel.onchange = () => { lang = sel.value; store.set('vz_test_lang', lang); render(); };
+let step = parseInt(store.get('vz_test_step') || '0', 10);
+function paint(){
+  for (let i = 1; i <= 3; i++) {
+    const s = document.getElementById('s' + i);
+    s.classList.toggle('done', i <= step);
+    s.classList.toggle('lock', i > step + 1);
+  }
+  document.getElementById('end').classList.toggle('show', step >= 3);
+}
+document.querySelectorAll('[data-ok]').forEach(b => b.onclick = () => {
+  step = Math.max(step, +b.dataset.ok); store.set('vz_test_step', step); paint();
+  const nx = document.getElementById('s' + (step + 1)) || document.getElementById('end');
+  nx.scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+const ua = navigator.userAgent;
+if (!/Android/i.test(ua)) document.getElementById('notAndroid').hidden = false;
+render(); paint();
+</script>
+</body>
+</html>
